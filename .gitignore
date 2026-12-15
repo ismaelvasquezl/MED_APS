@@ -1,0 +1,14 @@
+# PDFs oficiales: pesan cientos de MB y son material de terceros.
+# Se descargan desde la fuente oficial, no se versionan.
+fuentes/pdf/*
+!fuentes/pdf/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
