@@ -108,3 +108,23 @@ conducta ambulatoria por defecto.
 | Plantilla maestra de ficha | v1.0 en validación | 2026-11-13 |
 | Ficha piloto GES 21 hipertensión arterial | `parcial` | 2026-11-13 |
 | Resto de fichas | No iniciadas | — |
+
+---
+
+## Archivos de orientación
+
+- **`CLAUDE.md`** — reglas no negociables del proyecto. Se lee automáticamente
+  al inicio de cada sesión de Claude Code en este repositorio.
+- **`ESTADO.md`** — qué está hecho, qué falta reincorporar y qué bloqueos hay
+  abiertos. Es el primer archivo a leer al retomar el trabajo.
+- **`fuentes/FUENTES.md`** — qué documentos oficiales se han usado y en qué ficha.
+
+## Cadena de construcción
+
+```bash
+python3 -I scripts/build_inventario.py        # inventario base
+python3 -I scripts/correcciones_inventario.py # correcciones verificadas
+python3 -I scripts/generar_json.py            # JSON desde el front matter
+```
+
+Requiere `pyyaml`. Correr siempre con `-I`.
