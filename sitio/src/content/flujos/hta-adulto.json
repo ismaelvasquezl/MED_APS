@@ -41,6 +41,26 @@
       "emisor": "MedicAPS",
       "url": "https://ismaelvasquezl.github.io/MedicAPS/referencia/gobernanza/",
       "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "ot-pscv",
+      "titulo": "Orientación Técnica Programa de Salud Cardiovascular, 2017 [PDF oficial entregado por el usuario; enlace directo pendiente]",
+      "sigla": "OT PSCV 2017",
+      "emisor": "MINSAL",
+      "tipo_norma": "orientacion_tecnica",
+      "anio": 2017,
+      "url": "https://diprece.minsal.cl/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "hearts",
+      "titulo": "Ord. C51 N° 793 (5 de mayo de 2025), Subsecretaría de Redes Asistenciales: Mantenimiento Normativo Prescripción-Intensificación Programa Salud Cardiovascular, Iniciativa HEARTS 2025 [PDF oficial entregado por el usuario; enlace directo pendiente]",
+      "sigla": "HEARTS 2025",
+      "emisor": "MINSAL",
+      "tipo_norma": "ordinario",
+      "anio": 2025,
+      "url": "https://www.minsal.cl/",
+      "fecha_consulta": "2026-12-16"
     }
   ],
   "nodos": {
@@ -140,7 +160,11 @@
       "texto": "Ante riesgo vital, MedicAPS no sigue con el flujo de HTA crónica.",
       "pasos": [
         {
-          "texto": "[PENDIENTE CRÍTICO: criterios oficiales de urgencia y emergencia hipertensiva; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en normativa vigente de urgencia MINSAL]"
+          "texto": "Si no hay riesgo vital pero la PAS es ≥ 180 o la PAD ≥ 110 mmHg, la OT indica control médico en un máximo de 24 horas.",
+          "fuente": "ot-pscv"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: criterios oficiales de emergencia hipertensiva; no están en la GPC 2018, la Tabla 1 vigente ni la OT PSCV 2017. Buscar en normativa vigente de urgencia MINSAL]"
         },
         {
           "texto": "[PENDIENTE LOCAL: protocolo de derivación a urgencia de tu servicio de salud]"
@@ -148,7 +172,7 @@
       ],
       "fuentes": [
         "advertencia",
-        "gpc-hta"
+        "ot-pscv"
       ]
     },
     "r-embarazo": {
@@ -191,6 +215,10 @@
           "fuente": "ds29"
         },
         {
+          "texto": "Una medición aislada no hace el diagnóstico, salvo PAS ≥ 180 o PAD ≥ 110 mmHg: en ese caso, control médico en un máximo de 24 horas.",
+          "fuente": "ot-pscv"
+        },
+        {
           "texto": "Método preferido: MAPA de 24 horas por sobre perfil de presión arterial. Si no hay MAPA, confirmar con perfil de presión arterial (Dg1: condicional, certeza moderada).",
           "fuente": "gpc-hta"
         },
@@ -203,12 +231,19 @@
           "fuente": "gpc-hta"
         },
         {
+          "texto": "[PENDIENTE: conflicto entre fuentes sobre el perfil de PA. La OT PSCV 2017 pide al menos 2 mediciones adicionales en días distintos dentro de 15 días; la GPC 2018 (Dg3, posterior) sugiere 3 mediciones en 3 días. La OT tiene mayor rango normativo pero es anterior. Se muestran ambas; resolver con la revisora clínica]"
+        },
+        {
           "texto": "[PENDIENTE: formulario vigente de notificación GES al paciente; buscar en Superintendencia de Salud]"
+        },
+        {
+          "texto": "[PENDIENTE: confirmar que la OT PSCV 2017 sigue vigente y no fue reemplazada; buscar en DIPRECE, Programa de Salud Cardiovascular]"
         }
       ],
       "fuentes": [
         "ds29",
-        "gpc-hta"
+        "gpc-hta",
+        "ot-pscv"
       ]
     },
     "r-inicio-joven": {
@@ -249,13 +284,25 @@
           "fuente": "gpc-hta-re"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: fármacos específicos y dosis; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en la orientación técnica vigente del Programa de Salud Cardiovascular y en el listado de prestaciones GES]"
+          "texto": "Esquema nacional HEARTS, etapa 1 (día 1): losartán 50 mg/día + amlodipino 5 mg/día, prescrito por el médico.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "Si sigue fuera de meta tras repetir la medición, se intensifica cada 30 días: etapa 2 (día 30) losartán 100 + amlodipino 10 mg/día; etapa 3 (día 60) se agrega hidroclorotiazida 25 mg/día; etapa 4 (día 90) hidroclorotiazida 50 mg/día. Puede intensificar enfermería o química farmacéutica según el esquema que dejó indicado el médico.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: criterios de inclusión, exclusión y contraindicaciones para entrar al esquema HEARTS; están en la Vía Clínica de Hipertensión Arterial, Ord. B23 N° 5649 del 7 de diciembre de 2022]"
+        },
+        {
+          "texto": "[PENDIENTE LOCAL: número de comprimidos por etapa según las presentaciones del arsenal farmacológico de tu establecimiento]"
         }
       ],
       "fuentes": [
         "ds29",
         "gpc-hta",
-        "gpc-hta-re"
+        "gpc-hta-re",
+        "hearts"
       ]
     },
     "r-inicio-55": {
@@ -299,13 +346,28 @@
           "fuente": "gpc-hta-re"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: fármacos específicos y dosis; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en la orientación técnica vigente del Programa de Salud Cardiovascular y en el listado de prestaciones GES]"
+          "texto": "Esquema nacional HEARTS, etapa 1 (día 1): losartán 50 mg/día + amlodipino 5 mg/día, prescrito por el médico.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "Si sigue fuera de meta tras repetir la medición, se intensifica cada 30 días: etapa 2 (día 30) losartán 100 + amlodipino 10 mg/día; etapa 3 (día 60) se agrega hidroclorotiazida 25 mg/día; etapa 4 (día 90) hidroclorotiazida 50 mg/día. Puede intensificar enfermería o química farmacéutica según el esquema que dejó indicado el médico.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: criterios de inclusión, exclusión y contraindicaciones para entrar al esquema HEARTS; están en la Vía Clínica de Hipertensión Arterial, Ord. B23 N° 5649 del 7 de diciembre de 2022]"
+        },
+        {
+          "texto": "[PENDIENTE LOCAL: número de comprimidos por etapa según las presentaciones del arsenal farmacológico de tu establecimiento]"
+        },
+        {
+          "texto": "[PENDIENTE: interpretación. La GPC 2018 (T7) sugiere iniciar con BCC o tiazida por sobre IECA o ARA II desde los 55 años, y el esquema HEARTS 2025 inicia con ARA II + BCC a toda edad. No se contradicen de frente (HEARTS es terapia combinada, coherente con T5), pero la revisora clínica debe validar esta lectura]"
         }
       ],
       "fuentes": [
         "ds29",
         "gpc-hta",
-        "gpc-hta-re"
+        "gpc-hta-re",
+        "hearts"
       ]
     },
     "r-control": {
@@ -313,6 +375,14 @@
       "nivel": "aps",
       "titulo": "Control de la HTA: 70 años o menos",
       "pasos": [
+        {
+          "texto": "Meta de compensación: PA < 140/90 mmHg en riesgo cardiovascular bajo, moderado y alto. Con enfermedad renal crónica y RAC > 30 mg/g, PA < 130/80 mmHg.",
+          "fuente": "ot-pscv"
+        },
+        {
+          "texto": "En fase de compensación, controlar cada 2 semanas (máximo 4) hasta lograr la meta.",
+          "fuente": "ot-pscv"
+        },
         {
           "texto": "Seguimiento con toma de presión en domicilio por sobre la toma en consulta (T8: fuerte, certeza moderada). Capacitar a la persona o a su familia en la técnica.",
           "fuente": "gpc-hta"
@@ -330,20 +400,26 @@
           "fuente": "gpc-hta-re"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: meta numérica de PA para 70 años o menos; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. La Tabla 1 vigente solo dice que el objetivo es normalizar la PA y controlar los factores de riesgo modificables. Buscar en la orientación técnica del Programa de Salud Cardiovascular]"
-        },
-        {
           "texto": "Garantía GES: atención por especialista dentro de 45 días, según indicación médica.",
           "fuente": "ds29"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: criterios de derivación a especialista; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en el protocolo de referencia de tu servicio de salud]"
+          "texto": "Derivación en HEARTS: si al día 120 no alcanza la meta pese a adherencia comprobada (test de Morisky de 8 ítems, MMAS-8), se deriva al médico, quien deriva al nivel secundario. Mantiene la etapa 4 hasta la contrarreferencia.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: otros criterios de derivación (por ejemplo, sospecha de HTA secundaria); buscar en la Vía Clínica HTA 2022 y en el protocolo de referencia de tu servicio de salud]"
+        },
+        {
+          "texto": "[PENDIENTE: confirmar que la OT PSCV 2017 sigue vigente y no fue reemplazada; buscar en DIPRECE, Programa de Salud Cardiovascular]"
         }
       ],
       "fuentes": [
         "ds29",
         "gpc-hta",
-        "gpc-hta-re"
+        "gpc-hta-re",
+        "ot-pscv",
+        "hearts"
       ]
     },
     "r-control-70": {
@@ -357,6 +433,10 @@
         },
         {
           "texto": "[PENDIENTE: certeza de la evidencia de T3 en conflicto entre fuentes del mismo emisor: el PDF del Resumen Ejecutivo 2018 dice BAJA y la página web de DIPRECE dice MUY BAJA. La web además repite por error los comentarios de Dg3. Se muestra el PDF; confirmar con DIPRECE]"
+        },
+        {
+          "texto": "[PENDIENTE: conflicto entre fuentes. La OT PSCV 2017 fija para 80 años o más una meta de PA < 150/90 pero > 120/60 mmHg; la GPC 2018 (T3, posterior) sugiere PAS < 140 en mayores de 70. Se muestran ambas; resolver con la revisora clínica]",
+          "fuente": "ot-pscv"
         },
         {
           "texto": "Meta de presión diastólica menor de 85 mmHg, por sobre 85 a 89 (T2: condicional, certeza baja). Individualizar: con evento cardiovascular previo se favorece terapia más intensiva; con bajo riesgo y baja tolerancia, menos intensiva.",
@@ -387,13 +467,19 @@
           "fuente": "gpc-hta-re"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: criterios de derivación a especialista; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en el protocolo de referencia de tu servicio de salud]"
+          "texto": "Derivación en HEARTS: si al día 120 no alcanza la meta pese a adherencia comprobada (test de Morisky de 8 ítems, MMAS-8), se deriva al médico, quien deriva al nivel secundario. Mantiene la etapa 4 hasta la contrarreferencia.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: otros criterios de derivación (por ejemplo, sospecha de HTA secundaria); buscar en la Vía Clínica HTA 2022 y en el protocolo de referencia de tu servicio de salud]"
         }
       ],
       "fuentes": [
         "ds29",
         "gpc-hta",
-        "gpc-hta-re"
+        "gpc-hta-re",
+        "ot-pscv",
+        "hearts"
       ]
     }
   }
