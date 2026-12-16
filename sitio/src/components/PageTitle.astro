@@ -1,0 +1,32 @@
+---
+// Título de página + sello de estado y fecha de verificación cuando la
+// página es un escenario o una ficha. Una verificación de más de 12 meses
+// se muestra como "Revisar vigencia" aunque el archivo diga otra cosa.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const data = Astro.locals.starlightRoute.entry.data as Record<string, any>;
+const estado: string | undefined = data.estado_verificacion;
+const fecha: Date | undefined = data.fecha_verificacion;
+const DOCE_MESES = 365 * 24 * 3600 * 1000;
+const vencido = fecha ? Date.now() - fecha.getTime() > DOCE_MESES : false;
+const mostrado = vencido ? 'vencido' : estado;
+const textos: Record<string, string> = {
+	verificado: '✔ Verificado',
+	parcial: '◐ Verificación parcial: hay pendientes',
+	desactualizado: '✖ Desactualizado',
+	vencido: '⚠ Revisar vigencia: verificación de hace más de 12 meses',
+	borrador: 'Borrador',
+};
+const fechaTxt = fecha
+	? fecha.toLocaleDateString('es-CL', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' })
+	: undefined;
+---
+<Default />
+{mostrado && (
+	<div class="mapss-meta" data-pagefind-ignore>
+		<span class="mapss-sello" data-estado={mostrado}>{textos[mostrado]}</span>
+		{fechaTxt && <span>Verificado el {fechaTxt}</span>}
+		{data.version && <span>Versión {data.version}</span>}
+		{data.revisor_clinico && <span>Revisión clínica: {data.revisor_clinico}</span>}
+	</div>
+)}

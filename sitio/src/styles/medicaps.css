@@ -1,0 +1,58 @@
+/* Línea visual compartida con ProgramAPS, AcreditAPS y DistriBox:
+   verde petróleo como marca, fondos gris verdoso, estados en pares
+   color fuerte + fondo suave. Tipografía del sistema: cero descargas. */
+:root {
+	--sl-color-accent-low: #e3efef;
+	--sl-color-accent: #0e5f63;
+	--sl-color-accent-high: #082f33;
+	--mapss-ok: #1e7b4f;
+	--mapss-ok-bg: #e4f2ea;
+	--mapss-warn: #8a5a0f;
+	--mapss-warn-bg: #fbf1dc;
+	--mapss-crit: #b3372f;
+	--mapss-crit-bg: #f9e7e5;
+	--mapss-neutro: #4a5d64;
+	--mapss-neutro-bg: #ebf0f1;
+}
+:root[data-theme='dark'] {
+	--sl-color-accent-low: #082f33;
+	--sl-color-accent: #6fc2b4;
+	--sl-color-accent-high: #e3efef;
+	--mapss-ok: #8fd1ad;
+	--mapss-ok-bg: #0f2e1c;
+	--mapss-warn: #f0c477;
+	--mapss-warn-bg: #3a2a0c;
+	--mapss-crit: #f2a19a;
+	--mapss-crit-bg: #3b1513;
+	--mapss-neutro: #c3cfd4;
+	--mapss-neutro-bg: #1f2a33;
+}
+:root[data-theme='light'] {
+	--sl-color-bg: #f4f6f7;
+	--sl-color-bg-nav: #ffffff;
+	--sl-color-bg-sidebar: #ffffff;
+}
+
+/* Nombre: "Medic" normal + "APS" en negrita de marca, como AcreditAPS. */
+.mapss-marca { font-weight: 600; letter-spacing: -0.01em; color: var(--sl-color-white); }
+.mapss-marca b { color: var(--sl-color-accent); font-weight: 800; }
+
+/* Sello de estado: texto + ícono, nunca solo color. */
+.mapss-sello {
+	display: inline-flex; align-items: center; gap: 0.4em;
+	padding: 0.2em 0.7em; border-radius: 999px; border: 1px solid currentColor;
+	font-size: var(--sl-text-sm); font-weight: 600; line-height: 1.6;
+}
+.mapss-sello[data-estado='verificado'] { color: var(--mapss-ok); background: var(--mapss-ok-bg); }
+.mapss-sello[data-estado='parcial'] { color: var(--mapss-warn); background: var(--mapss-warn-bg); }
+.mapss-sello[data-estado='desactualizado'],
+.mapss-sello[data-estado='vencido'] { color: var(--mapss-crit); background: var(--mapss-crit-bg); }
+.mapss-meta { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center;
+	font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+
+/* Botones grandes de la portada: blanco táctil de al menos 44 px. */
+.mapss-escenarios { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.mapss-escenarios > * { display: block; min-height: 44px; padding: 0.9rem 1rem; border: 1px solid var(--sl-color-gray-5);
+	border-radius: 10px; text-decoration: none; color: var(--sl-color-white); background: var(--sl-color-black); }
+.mapss-escenarios a:hover, .mapss-escenarios a:focus-visible { border-color: var(--sl-color-accent); }
+.mapss-escenarios small { display: block; color: var(--sl-color-gray-3); }
