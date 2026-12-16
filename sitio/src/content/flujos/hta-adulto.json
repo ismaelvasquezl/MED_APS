@@ -25,6 +25,16 @@
       "fecha_consulta": "2026-12-16"
     },
     {
+      "id": "gpc-hta-re",
+      "titulo": "Resumen Ejecutivo GPC Hipertensión arterial primaria o esencial en personas de 15 años y más, 2018 (PDF). Incluye la Tabla 1 de recomendaciones de la guía 2010 declaradas vigentes",
+      "sigla": "RE GPC HTA 2018",
+      "emisor": "MINSAL, DIPRECE y DIPLAS",
+      "tipo_norma": "guia_practica_clinica",
+      "anio": 2018,
+      "url": "https://diprece.minsal.cl/garantias-explicitas-en-salud-auge-o-ges/guias-de-practica-clinica/hipertension-arterial-primaria-o-esencial-en-personas-de-15-anos-y-mas/resumen-ejecutivo/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
       "id": "advertencia",
       "titulo": "Advertencia de uso de MedicAPS (regla del proyecto, no norma clínica)",
       "sigla": "MedicAPS",
@@ -130,7 +140,7 @@
       "texto": "Ante riesgo vital, MedicAPS no sigue con el flujo de HTA crónica.",
       "pasos": [
         {
-          "texto": "[PENDIENTE CRÍTICO: criterios oficiales de urgencia y emergencia hipertensiva; no están en las recomendaciones GRADE 2018. Buscar en 'Recomendaciones vigentes de la guía anterior' de la GPC HTA en DIPRECE]"
+          "texto": "[PENDIENTE CRÍTICO: criterios oficiales de urgencia y emergencia hipertensiva; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en normativa vigente de urgencia MINSAL]"
         },
         {
           "texto": "[PENDIENTE LOCAL: protocolo de derivación a urgencia de tu servicio de salud]"
@@ -223,12 +233,29 @@
           "fuente": "gpc-hta"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: fármacos específicos, dosis y combinaciones; las recomendaciones GRADE no las indican. Buscar en el arsenal farmacológico GES y en las recomendaciones vigentes de la guía anterior]"
+          "texto": "Clasificar a todo paciente con HTA confirmada según riesgo cardiovascular, para graduar la intensidad del tratamiento (recomendación clave 2010 declarada vigente en 2018; sin grado GRADE).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Iniciar siempre con cambios de estilo de vida: dejar el tabaco, bajar de peso, reducir alcohol excesivo y sal, más frutas y verduras, actividad física (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Con daño orgánico, condición clínica asociada o comorbilidad, elegir el fármaco de inicio según sus beneficios específicos (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Preferir fármacos con efecto de 24 horas y una dosis al día, para favorecer la adherencia (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: fármacos específicos y dosis; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en la orientación técnica vigente del Programa de Salud Cardiovascular y en el listado de prestaciones GES]"
         }
       ],
       "fuentes": [
         "ds29",
-        "gpc-hta"
+        "gpc-hta",
+        "gpc-hta-re"
       ]
     },
     "r-inicio-55": {
@@ -256,12 +283,29 @@
           "texto": "[PENDIENTE: la T6 cubre a menores de 55 y la T7 a mayores de 55; la guía no dice explícitamente qué aplica a los 55 años cumplidos]"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: fármacos específicos, dosis y combinaciones; buscar en el arsenal farmacológico GES y en las recomendaciones vigentes de la guía anterior]"
+          "texto": "Clasificar a todo paciente con HTA confirmada según riesgo cardiovascular, para graduar la intensidad del tratamiento (recomendación clave 2010 declarada vigente en 2018; sin grado GRADE).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Iniciar siempre con cambios de estilo de vida: dejar el tabaco, bajar de peso, reducir alcohol excesivo y sal, más frutas y verduras, actividad física (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Con daño orgánico, condición clínica asociada o comorbilidad, elegir el fármaco de inicio según sus beneficios específicos (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Preferir fármacos con efecto de 24 horas y una dosis al día, para favorecer la adherencia (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: fármacos específicos y dosis; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en la orientación técnica vigente del Programa de Salud Cardiovascular y en el listado de prestaciones GES]"
         }
       ],
       "fuentes": [
         "ds29",
-        "gpc-hta"
+        "gpc-hta",
+        "gpc-hta-re"
       ]
     },
     "r-control": {
@@ -278,19 +322,28 @@
           "fuente": "gpc-hta"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: metas de presión arterial para 70 años o menos; las recomendaciones GRADE 2018 solo fijan metas para mayores de 70. Buscar en las recomendaciones vigentes de la guía anterior]"
+          "texto": "Monitorear la adherencia al tratamiento en todo paciente hipertenso (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Quien mide y controla la PA requiere certificación en la técnica correcta (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: meta numérica de PA para 70 años o menos; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. La Tabla 1 vigente solo dice que el objetivo es normalizar la PA y controlar los factores de riesgo modificables. Buscar en la orientación técnica del Programa de Salud Cardiovascular]"
         },
         {
           "texto": "Garantía GES: atención por especialista dentro de 45 días, según indicación médica.",
           "fuente": "ds29"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: criterios de derivación a especialista; buscar en la guía y en el protocolo de referencia de tu servicio de salud]"
+          "texto": "[PENDIENTE CRÍTICO: criterios de derivación a especialista; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en el protocolo de referencia de tu servicio de salud]"
         }
       ],
       "fuentes": [
         "ds29",
-        "gpc-hta"
+        "gpc-hta",
+        "gpc-hta-re"
       ]
     },
     "r-control-70": {
@@ -299,8 +352,11 @@
       "titulo": "Control de la HTA: más de 70 años",
       "pasos": [
         {
-          "texto": "Meta de presión sistólica menor de 140 mmHg, por sobre menor de 150 (T3: condicional, certeza muy baja).",
-          "fuente": "gpc-hta"
+          "texto": "Meta de presión sistólica menor de 140 mmHg, por sobre menor de 150 (T3: condicional). Idealmente la PAS no debe bajar de 120 mmHg; en frágiles y mayores de 80 años evaluar efectos adversos y tolerancia; en alto riesgo cardiovascular buscar la menor meta tolerada, nunca menor a 120 mmHg (comentarios del panel).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "[PENDIENTE: certeza de la evidencia de T3 en conflicto entre fuentes del mismo emisor: el PDF del Resumen Ejecutivo 2018 dice BAJA y la página web de DIPRECE dice MUY BAJA. La web además repite por error los comentarios de Dg3. Se muestra el PDF; confirmar con DIPRECE]"
         },
         {
           "texto": "Meta de presión diastólica menor de 85 mmHg, por sobre 85 a 89 (T2: condicional, certeza baja). Individualizar: con evento cardiovascular previo se favorece terapia más intensiva; con bajo riesgo y baja tolerancia, menos intensiva.",
@@ -323,12 +379,21 @@
           "fuente": "ds29"
         },
         {
-          "texto": "[PENDIENTE CRÍTICO: criterios de derivación a especialista; buscar en la guía y en el protocolo de referencia de tu servicio de salud]"
+          "texto": "Monitorear la adherencia al tratamiento en todo paciente hipertenso (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Quien mide y controla la PA requiere certificación en la técnica correcta (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: criterios de derivación a especialista; no están entre las recomendaciones vigentes (GRADE 2018 ni Tabla 1 de la guía 2010 vigente). El resto de la guía 2010 no fue declarado vigente y no se importa. Buscar en el protocolo de referencia de tu servicio de salud]"
         }
       ],
       "fuentes": [
         "ds29",
-        "gpc-hta"
+        "gpc-hta",
+        "gpc-hta-re"
       ]
     }
   }
