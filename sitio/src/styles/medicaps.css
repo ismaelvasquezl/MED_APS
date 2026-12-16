@@ -56,3 +56,32 @@
 	border-radius: 10px; text-decoration: none; color: var(--sl-color-white); background: var(--sl-color-black); }
 .mapss-escenarios a:hover, .mapss-escenarios a:focus-visible { border-color: var(--sl-color-accent); }
 .mapss-escenarios small { display: block; color: var(--sl-color-gray-3); }
+
+/* Consulta guiada */
+.mapss-consulta { margin-top: 1.5rem; }
+.mapss-demo { padding: 0.6rem 0.9rem; border-left: 4px solid var(--mapss-warn); background: var(--mapss-warn-bg); color: var(--mapss-warn); font-weight: 600; }
+.mapss-ruta { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); padding-left: 1.2rem; }
+.mapss-ruta:empty { display: none; }
+.mapss-nodo { padding: 1.1rem 1.2rem; border: 1px solid var(--sl-color-gray-5); border-radius: 12px; background: var(--sl-color-black); outline: none; }
+.mapss-nodo fieldset { border: 0; padding: 0; margin: 0; }
+.mapss-nodo legend { font-size: var(--sl-text-xl); font-weight: 700; color: var(--sl-color-white); line-height: 1.3; }
+.mapss-ayuda, .mapss-cita { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+.mapss-opciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.mapss-consulta button { min-height: 44px; min-width: 6rem; padding: 0.5rem 1.1rem; border-radius: 10px; font: inherit; cursor: pointer;
+	border: 1px solid var(--sl-color-accent); background: var(--sl-color-accent); color: var(--sl-color-black); font-weight: 600; }
+.mapss-consulta button:hover, .mapss-consulta button:focus-visible { background: var(--sl-color-accent-high); color: var(--sl-color-accent-low); }
+.mapss-controles { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.8rem; }
+.mapss-controles button { background: transparent; color: var(--sl-color-accent); }
+.mapss-controles button:disabled { opacity: 0.4; cursor: default; }
+.mapss-nivel { display: inline-block; padding: 0.15em 0.7em; border-radius: 999px; font-size: var(--sl-text-sm); font-weight: 700; border: 1px solid currentColor; }
+.mapss-resultado[data-nivel='urgencia'] .mapss-nivel { color: var(--mapss-crit); background: var(--mapss-crit-bg); }
+.mapss-resultado[data-nivel='derivar'] .mapss-nivel, .mapss-resultado[data-nivel='pendiente'] .mapss-nivel { color: var(--mapss-warn); background: var(--mapss-warn-bg); }
+.mapss-resultado[data-nivel='aps'] .mapss-nivel { color: var(--mapss-ok); background: var(--mapss-ok-bg); }
+.mapss-resultado[data-nivel='informacion'] .mapss-nivel { color: var(--mapss-neutro); background: var(--mapss-neutro-bg); }
+.mapss-resultado h3 { margin-top: 0.6rem; }
+.mapss-pend { display: inline; padding: 0.05em 0.35em; border-radius: 4px; }
+.mapss-pend[data-clase='critico'] { color: var(--mapss-crit); background: var(--mapss-crit-bg); }
+.mapss-pend[data-clase='normal'] { color: var(--mapss-warn); background: var(--mapss-warn-bg); }
+.mapss-pend[data-clase='local'] { color: var(--mapss-neutro); background: var(--mapss-neutro-bg); }
+.mapss-fuentes { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--sl-color-gray-5); font-size: var(--sl-text-sm); }
+.mapss-fuentes > p { font-weight: 700; margin: 0; }

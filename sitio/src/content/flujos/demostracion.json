@@ -1,0 +1,95 @@
+{
+  "titulo": "Demostración: cómo funciona una consulta guiada",
+  "demostracion": true,
+  "estado_verificacion": "borrador",
+  "inicio": "riesgo-vital",
+  "fuentes": [
+    {
+      "id": "advertencia",
+      "titulo": "Advertencia de uso de MedicAPS (regla del proyecto, no norma clínica)",
+      "emisor": "MedicAPS",
+      "url": "https://ismaelvasquezl.github.io/MedicAPS/referencia/gobernanza/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "diprece-ges",
+      "titulo": "Guías clínicas AUGE (listado de problemas GES)",
+      "emisor": "MINSAL, DIPRECE",
+      "url": "https://diprece.minsal.cl/le-informamos/auge/acceso-guias-clinicas/guias-clinicas-auge/",
+      "fecha_consulta": "2026-12-16"
+    }
+  ],
+  "nodos": {
+    "riesgo-vital": {
+      "tipo": "pregunta",
+      "texto": "¿El paciente presenta algún signo de riesgo vital?",
+      "ayuda": "En un escenario real, aquí se listan los signos de alarma de la guía oficial, cada uno con su cita.",
+      "fuente": "advertencia",
+      "opciones": [
+        { "etiqueta": "Sí", "siguiente": "r-urgencia" },
+        { "etiqueta": "No", "siguiente": "grupo-especial" }
+      ]
+    },
+    "grupo-especial": {
+      "tipo": "pregunta",
+      "texto": "¿Se trata de embarazo, paciente pediátrico, polifarmacia, o tienes incertidumbre sobre el diagnóstico?",
+      "fuente": "advertencia",
+      "opciones": [
+        { "etiqueta": "Sí", "siguiente": "r-presencial" },
+        { "etiqueta": "No", "siguiente": "ges" }
+      ]
+    },
+    "ges": {
+      "tipo": "pregunta",
+      "texto": "¿El problema de salud que sospechas está en el listado GES vigente?",
+      "opciones": [
+        { "etiqueta": "Sí", "siguiente": "r-ges" },
+        { "etiqueta": "No", "siguiente": "r-no-ges" },
+        { "etiqueta": "No lo sé", "siguiente": "r-listado" }
+      ]
+    },
+    "r-urgencia": {
+      "tipo": "resultado",
+      "nivel": "urgencia",
+      "titulo": "Derivar a urgencia",
+      "texto": "Ante riesgo vital, MedicAPS no sigue con el flujo: la conducta es la derivación a urgencia según el protocolo de tu establecimiento.",
+      "pasos": [
+        { "texto": "[PENDIENTE LOCAL: protocolo de derivación a urgencia de tu servicio de salud]" }
+      ],
+      "fuentes": ["advertencia"]
+    },
+    "r-presencial": {
+      "tipo": "resultado",
+      "nivel": "derivar",
+      "titulo": "Evaluación presencial o derivación",
+      "texto": "En estos grupos MedicAPS recomienda evaluación presencial o derivación antes de seguir una ruta automatizada.",
+      "fuentes": ["advertencia"]
+    },
+    "r-ges": {
+      "tipo": "resultado",
+      "nivel": "pendiente",
+      "titulo": "Ruta GES (ejemplo de cómo se verá)",
+      "texto": "En un escenario real, aquí aparecen la confirmación diagnóstica, las garantías de acceso y oportunidad, el plazo y a quién derivar, cada dato con su fuente.",
+      "pasos": [
+        { "texto": "[PENDIENTE CRÍTICO: garantías y plazos del problema GES; buscar en el Decreto GES vigente y en la ficha GES de la Superintendencia de Salud]" },
+        { "texto": "Notificar al paciente con el formulario de constancia GES. [PENDIENTE: verificar formulario vigente en Superintendencia de Salud]" }
+      ],
+      "fuentes": ["diprece-ges"]
+    },
+    "r-no-ges": {
+      "tipo": "resultado",
+      "nivel": "pendiente",
+      "titulo": "Ruta no GES (ejemplo de cómo se verá)",
+      "pasos": [
+        { "texto": "[PENDIENTE: guía u orientación técnica no GES aplicable; buscar en el catálogo DIPRECE No GES]" }
+      ]
+    },
+    "r-listado": {
+      "tipo": "resultado",
+      "nivel": "informacion",
+      "titulo": "Revisa el listado GES oficial",
+      "texto": "Abre el listado de guías clínicas AUGE en DIPRECE y vuelve a esta consulta con la respuesta.",
+      "fuentes": ["diprece-ges"]
+    }
+  }
+}

@@ -25,7 +25,10 @@ export default defineConfig({
 			lastUpdated: false,
 			sidebar: [
 				{ label: 'Inicio', link: '/' },
-				{ label: 'Escenarios', items: [{ label: 'Próximamente', link: '/escenarios/' }] },
+				{ label: 'Escenarios', items: [
+						{ label: 'Cómo funciona (demo)', link: '/escenarios/demostracion/' },
+						{ label: 'Próximamente', link: '/escenarios/' },
+					] },
 				{
 					label: 'Referencia',
 					items: [
