@@ -1,0 +1,143 @@
+---
+// Consulta guiada: el médico responde preguntas cerradas y llega a un
+// resultado con su fuente. Todo corre en el navegador; no se envía ni se
+// guarda nada. Al compilar se comprueba que cada "siguiente" y cada fuente
+// citada existan: si el flujo está roto, la compilación falla.
+import { getEntry } from 'astro:content';
+
+interface Props { flujo: string }
+const { flujo } = Astro.props;
+const entrada = await getEntry('flujos', flujo);
+if (!entrada) throw new Error(`Flujo no encontrado: ${flujo}`);
+const f = entrada.data;
+
+const fuentes = new Map(f.fuentes.map((x) => [x.id, x]));
+const errores: string[] = [];
+if (!f.nodos[f.inicio]) errores.push(`inicio "${f.inicio}" no existe`);
+for (const [id, n] of Object.entries(f.nodos)) {
+	if (n.tipo === 'pregunta') {
+		for (const o of n.opciones) if (!f.nodos[o.siguiente]) errores.push(`${id} → "${o.siguiente}" no existe`);
+		if (n.fuente && !fuentes.has(n.fuente)) errores.push(`${id}: fuente "${n.fuente}" no declarada`);
+	} else {
+		for (const s of n.fuentes) if (!fuentes.has(s)) errores.push(`${id}: fuente "${s}" no declarada`);
+		for (const p of n.pasos) if (p.fuente && !fuentes.has(p.fuente)) errores.push(`${id}: fuente "${p.fuente}" no declarada`);
+	}
+}
+if (errores.length) throw new Error(`Flujo ${flujo} inválido:\n- ${errores.join('\n- ')}`);
+
+// Separa el texto en trozos normales y marcadores de pendiente.
+const MARCA = /\[(PENDIENTE(?: CRÍTICO| LOCAL)?):\s*([^\]]*)\]/g;
+function trozos(t: string) {
+	const out: { txt: string; clase?: string; tipo?: string }[] = [];
+	let i = 0;
+	for (const m of t.matchAll(MARCA)) {
+		if (m.index! > i) out.push({ txt: t.slice(i, m.index) });
+		const clase = m[1].includes('CRÍTICO') ? 'critico' : m[1].includes('LOCAL') ? 'local' : 'normal';
+		out.push({ txt: m[2], clase, tipo: m[1] });
+		i = m.index! + m[0].length;
+	}
+	if (i < t.length) out.push({ txt: t.slice(i) });
+	return out;
+}
+const niveles: Record<string, string> = {
+	urgencia: '⛑ Urgencia',
+	derivar: '↗ Derivación o evaluación presencial',
+	aps: '✔ Manejo en APS',
+	informacion: 'ℹ Información',
+	pendiente: '◐ Contenido pendiente de verificación',
+};
+const fmt = (d: Date) => d.toLocaleDateString('es-CL', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+---
+<div class="mapss-consulta" data-inicio={f.inicio} data-pagefind-ignore>
+	{f.demostracion && (
+		<p class="mapss-demo">Demostración: este flujo muestra cómo funciona la consulta. No contiene conducta clínica.</p>
+	)}
+	<ol class="mapss-ruta" aria-label="Tus respuestas"></ol>
+	{Object.entries(f.nodos).map(([id, n]) => (
+		<section class="mapss-nodo" data-id={id} data-tipo={n.tipo} hidden tabindex="-1">
+			{n.tipo === 'pregunta' ? (
+				<fieldset>
+					<legend>{n.texto}</legend>
+					{n.ayuda && <p class="mapss-ayuda">{n.ayuda}</p>}
+					<div class="mapss-opciones">
+						{n.opciones.map((o) => (
+							<button type="button" data-siguiente={o.siguiente}>{o.etiqueta}</button>
+						))}
+					</div>
+					{n.fuente && <p class="mapss-cita">Fuente: <a href={fuentes.get(n.fuente)!.url}>{fuentes.get(n.fuente)!.titulo}</a></p>}
+				</fieldset>
+			) : (
+				<div class="mapss-resultado" data-nivel={n.nivel}>
+					<p class="mapss-nivel">{niveles[n.nivel]}</p>
+					<h3>{n.titulo}</h3>
+					{n.texto && <p>{trozos(n.texto).map((t) => t.clase ? <span class="mapss-pend" data-clase={t.clase}><b>{t.tipo}:</b> {t.txt}</span> : t.txt)}</p>}
+					{n.pasos.length > 0 && (
+						<ol>
+							{n.pasos.map((p) => (
+								<li>
+									{trozos(p.texto).map((t) => t.clase ? <span class="mapss-pend" data-clase={t.clase}><b>{t.tipo}:</b> {t.txt}</span> : t.txt)}
+									{p.fuente && <small class="mapss-sigla"> [{fuentes.get(p.fuente)!.sigla ?? fuentes.get(p.fuente)!.titulo}]</small>}
+								</li>
+							))}
+						</ol>
+					)}
+					{n.fuentes.length > 0 && (
+						<div class="mapss-fuentes">
+							<p>Fuentes</p>
+							<ul>
+								{n.fuentes.map((id) => {
+									const s = fuentes.get(id)!;
+									return <li>{s.sigla && <b>[{s.sigla}] </b>}<a href={s.url}>{s.titulo}</a>{s.emisor && `, ${s.emisor}`}{s.anio && `, ${s.anio}`}. Consultado el {fmt(s.fecha_consulta)}.</li>;
+								})}
+							</ul>
+						</div>
+					)}
+				</div>
+			)}
+		</section>
+	))}
+	<div class="mapss-controles">
+		<button type="button" data-accion="volver">← Volver</button>
+		<button type="button" data-accion="reiniciar">Empezar de nuevo</button>
+	</div>
+	<noscript><p>La consulta guiada necesita JavaScript activado en el navegador.</p></noscript>
+</div>
+
+<script>
+	for (const raiz of document.querySelectorAll<HTMLElement>('.mapss-consulta')) {
+		const nodos = new Map([...raiz.querySelectorAll<HTMLElement>('.mapss-nodo')].map((n) => [n.dataset.id!, n]));
+		const ruta = raiz.querySelector<HTMLOListElement>('.mapss-ruta')!;
+		const volver = raiz.querySelector<HTMLButtonElement>('[data-accion="volver"]')!;
+		const historia: { id: string; respuesta: string }[] = [];
+		let actual = raiz.dataset.inicio!;
+
+		function mostrar(id: string, foco = true) {
+			nodos.forEach((n, k) => (n.hidden = k !== id));
+			actual = id;
+			ruta.replaceChildren(
+				...historia.map((h) => {
+					const li = document.createElement('li');
+					const q = nodos.get(h.id)!.querySelector('legend')!.textContent;
+					li.textContent = `${q} ${h.respuesta}`;
+					return li;
+				}),
+			);
+			volver.disabled = historia.length === 0;
+			if (foco) nodos.get(id)!.focus();
+		}
+		raiz.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest('button');
+			if (!b) return;
+			if (b.dataset.siguiente) {
+				historia.push({ id: actual, respuesta: b.textContent!.trim() });
+				mostrar(b.dataset.siguiente);
+			} else if (b.dataset.accion === 'volver' && historia.length) {
+				mostrar(historia.pop()!.id);
+			} else if (b.dataset.accion === 'reiniciar') {
+				historia.length = 0;
+				mostrar(raiz.dataset.inicio!);
+			}
+		});
+		mostrar(actual, false);
+	}
+</script>

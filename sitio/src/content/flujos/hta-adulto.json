@@ -1,0 +1,598 @@
+{
+  "titulo": "Hipertensión arterial en personas de 15 años y más (GES 21)",
+  "demostracion": false,
+  "estado_verificacion": "borrador",
+  "inicio": "riesgo-vital",
+  "fuentes": [
+    {
+      "id": "ds29",
+      "titulo": "Decreto Supremo N° 29 de 2025, aprueba Garantías Explícitas en Salud. Problema 21 (Diario Oficial N° 44.350, 16 de enero de 2026, pág. 37)",
+      "sigla": "DS 29/2025",
+      "emisor": "Ministerio de Salud",
+      "tipo_norma": "decreto",
+      "anio": 2025,
+      "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/01/16/44350/01/2748196.pdf",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "gpc-hta",
+      "titulo": "Guía de Práctica Clínica GES N° 21: Hipertensión arterial primaria o esencial en personas de 15 años y más. Recomendaciones GRADE (Guía 2018)",
+      "sigla": "GPC HTA 2018",
+      "emisor": "MINSAL, DIPRECE",
+      "tipo_norma": "guia_practica_clinica",
+      "anio": 2018,
+      "url": "https://diprece.minsal.cl/garantias-explicitas-en-salud-auge-o-ges/guias-de-practica-clinica/hipertension-arterial-primaria-o-esencial-en-personas-de-15-anos-y-mas/recomendaciones/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "gpc-hta-re",
+      "titulo": "Resumen Ejecutivo GPC Hipertensión arterial primaria o esencial en personas de 15 años y más, 2018 (PDF). Incluye la Tabla 1 de recomendaciones de la guía 2010 declaradas vigentes",
+      "sigla": "RE GPC HTA 2018",
+      "emisor": "MINSAL, DIPRECE y DIPLAS",
+      "tipo_norma": "guia_practica_clinica",
+      "anio": 2018,
+      "url": "https://diprece.minsal.cl/garantias-explicitas-en-salud-auge-o-ges/guias-de-practica-clinica/hipertension-arterial-primaria-o-esencial-en-personas-de-15-anos-y-mas/resumen-ejecutivo/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "advertencia",
+      "titulo": "Advertencia de uso de MedicAPS (regla del proyecto, no norma clínica)",
+      "sigla": "MedicAPS",
+      "emisor": "MedicAPS",
+      "url": "https://ismaelvasquezl.github.io/MedicAPS/referencia/gobernanza/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "ot-pscv",
+      "titulo": "Orientación Técnica Programa de Salud Cardiovascular, 2017 [PDF oficial entregado por el usuario; enlace directo pendiente]",
+      "sigla": "OT PSCV 2017",
+      "emisor": "MINSAL",
+      "tipo_norma": "orientacion_tecnica",
+      "anio": 2017,
+      "url": "https://diprece.minsal.cl/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "hearts",
+      "titulo": "Ord. C51 N° 793 (5 de mayo de 2025), Subsecretaría de Redes Asistenciales: Mantenimiento Normativo Prescripción-Intensificación Programa Salud Cardiovascular, Iniciativa HEARTS 2025 [PDF oficial entregado por el usuario; enlace directo pendiente]",
+      "sigla": "HEARTS 2025",
+      "emisor": "MINSAL",
+      "tipo_norma": "ordinario",
+      "anio": 2025,
+      "url": "https://www.minsal.cl/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "via-clinica",
+      "titulo": "Vía Clínica de Hipertensión Arterial para personal de salud, Iniciativa HEARTS Chile (difundida por Ord. B23 N° 5649, 7 de diciembre de 2022, según el usuario; el afiche no trae fecha) [PDF oficial entregado por el usuario; enlace directo pendiente]",
+      "sigla": "Vía Clínica HTA 2022",
+      "emisor": "MINSAL, Iniciativa HEARTS",
+      "tipo_norma": "protocolo",
+      "anio": 2022,
+      "url": "https://www.minsal.cl/",
+      "fecha_consulta": "2026-12-16"
+    }
+  ],
+  "nodos": {
+    "riesgo-vital": {
+      "tipo": "pregunta",
+      "texto": "¿El paciente presenta algún signo de riesgo vital?",
+      "fuente": "advertencia",
+      "opciones": [
+        {
+          "etiqueta": "Sí",
+          "siguiente": "r-urgencia"
+        },
+        {
+          "etiqueta": "No",
+          "siguiente": "embarazo"
+        }
+      ]
+    },
+    "embarazo": {
+      "tipo": "pregunta",
+      "texto": "¿La persona está embarazada?",
+      "opciones": [
+        {
+          "etiqueta": "Sí",
+          "siguiente": "r-embarazo"
+        },
+        {
+          "etiqueta": "No",
+          "siguiente": "edad-15"
+        }
+      ]
+    },
+    "edad-15": {
+      "tipo": "pregunta",
+      "texto": "¿Tiene 15 años o más?",
+      "opciones": [
+        {
+          "etiqueta": "Sí",
+          "siguiente": "diagnostico"
+        },
+        {
+          "etiqueta": "No",
+          "siguiente": "r-menor-15"
+        }
+      ]
+    },
+    "diagnostico": {
+      "tipo": "pregunta",
+      "texto": "¿En qué punto está el paciente?",
+      "opciones": [
+        {
+          "etiqueta": "Sospecha de HTA, sin confirmar",
+          "siguiente": "r-sospecha"
+        },
+        {
+          "etiqueta": "HTA confirmada, iniciar tratamiento",
+          "siguiente": "hearts-excl"
+        },
+        {
+          "etiqueta": "En tratamiento, control",
+          "siguiente": "edad-70"
+        }
+      ]
+    },
+    "edad-55": {
+      "tipo": "pregunta",
+      "texto": "¿Qué edad tiene?",
+      "opciones": [
+        {
+          "etiqueta": "15 a 54 años",
+          "siguiente": "r-inicio-joven"
+        },
+        {
+          "etiqueta": "55 años o más",
+          "siguiente": "r-inicio-55"
+        }
+      ]
+    },
+    "edad-70": {
+      "tipo": "pregunta",
+      "texto": "¿Tiene más de 70 años?",
+      "opciones": [
+        {
+          "etiqueta": "Sí",
+          "siguiente": "r-control-70"
+        },
+        {
+          "etiqueta": "No",
+          "siguiente": "r-control"
+        }
+      ]
+    },
+    "r-urgencia": {
+      "tipo": "resultado",
+      "nivel": "urgencia",
+      "titulo": "Derivar a urgencia",
+      "texto": "Ante riesgo vital, MedicAPS no sigue con el flujo de HTA crónica.",
+      "pasos": [
+        {
+          "texto": "Si no hay riesgo vital pero la PAS es ≥ 180 o la PAD ≥ 110 mmHg, la OT indica control médico en un máximo de 24 horas.",
+          "fuente": "ot-pscv"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: criterios oficiales de emergencia hipertensiva; no están en la GPC 2018, la Tabla 1 vigente ni la OT PSCV 2017. Buscar en normativa vigente de urgencia MINSAL]"
+        },
+        {
+          "texto": "[PENDIENTE LOCAL: protocolo de derivación a urgencia de tu servicio de salud]"
+        }
+      ],
+      "fuentes": [
+        "advertencia",
+        "ot-pscv"
+      ]
+    },
+    "r-embarazo": {
+      "tipo": "resultado",
+      "nivel": "derivar",
+      "titulo": "Fuera de este flujo: evaluación presencial",
+      "texto": "Este flujo cubre la HTA primaria o esencial (GES 21) y no la HTA del embarazo. Ante embarazo, MedicAPS recomienda evaluación presencial o derivación.",
+      "pasos": [
+        {
+          "texto": "La guía advierte que los IECA y ARA II tienen efectos teratogénicos en embarazadas (comentario del panel a la recomendación T6).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE: guía o norma vigente de hipertensión en el embarazo; buscar en DIPRECE, Salud de la Mujer]"
+        }
+      ],
+      "fuentes": [
+        "advertencia",
+        "gpc-hta"
+      ]
+    },
+    "r-menor-15": {
+      "tipo": "resultado",
+      "nivel": "derivar",
+      "titulo": "Fuera de este flujo: paciente pediátrico",
+      "texto": "La garantía GES 21 y su guía cubren a personas de 15 años y más. En pediatría, MedicAPS recomienda evaluación presencial o derivación.",
+      "fuentes": [
+        "ds29",
+        "advertencia"
+      ]
+    },
+    "r-sospecha": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Confirmar el diagnóstico (GES 21)",
+      "texto": "El decreto GES considera hipertensión la presión arterial persistentemente igual o superior a 140/90 mmHg. Todo beneficiario de 15 años y más con sospecha tiene acceso garantizado a confirmación diagnóstica.",
+      "pasos": [
+        {
+          "texto": "Plazo GES: confirmar dentro de 45 días desde la sospecha.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Una medición aislada no hace el diagnóstico, salvo PAS ≥ 180 o PAD ≥ 110 mmHg: en ese caso, control médico en un máximo de 24 horas.",
+          "fuente": "ot-pscv"
+        },
+        {
+          "texto": "Método preferido: MAPA de 24 horas por sobre perfil de presión arterial. Si no hay MAPA, confirmar con perfil de presión arterial (Dg1: condicional, certeza moderada).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Preferir perfil de presión arterial por sobre automonitoreo (Dg2: condicional, certeza baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "El perfil se hace con 3 mediciones en 3 días diferentes, por sobre 2 días (Dg3: condicional, certeza muy baja). Equipos de brazo, validados y calibrados; personal capacitado.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE: conflicto entre fuentes sobre el perfil de PA. La OT PSCV 2017 pide al menos 2 mediciones adicionales en días distintos dentro de 15 días; la GPC 2018 (Dg3, posterior) sugiere 3 mediciones en 3 días. La OT tiene mayor rango normativo pero es anterior. Se muestran ambas; resolver con la revisora clínica]"
+        },
+        {
+          "texto": "[PENDIENTE: formulario vigente de notificación GES al paciente; buscar en Superintendencia de Salud]"
+        },
+        {
+          "texto": "[PENDIENTE: confirmar que la OT PSCV 2017 sigue vigente y no fue reemplazada; buscar en DIPRECE, Programa de Salud Cardiovascular]"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta",
+        "ot-pscv"
+      ]
+    },
+    "r-inicio-joven": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Iniciar tratamiento: 15 a 54 años",
+      "pasos": [
+        {
+          "texto": "Plazo GES: iniciar tratamiento dentro de 24 horas desde la confirmación diagnóstica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Iniciar fármacos desde el diagnóstico, junto con cambios de estilo de vida, incluso con riesgo cardiovascular bajo (T4: condicional, certeza muy baja). Considerar las preferencias de la persona.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Preferir inicio con terapia combinada por sobre monoterapia (T5: condicional, certeza baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Iniciar con IECA o ARA II por sobre betabloqueadores (T6: fuerte, certeza moderada). El panel excluye de esta recomendación a pacientes con enfermedad coronaria.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Clasificar a todo paciente con HTA confirmada según riesgo cardiovascular, para graduar la intensidad del tratamiento (recomendación clave 2010 declarada vigente en 2018; sin grado GRADE).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Iniciar siempre con cambios de estilo de vida: dejar el tabaco, bajar de peso, reducir alcohol excesivo y sal, más frutas y verduras, actividad física (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Con daño orgánico, condición clínica asociada o comorbilidad, elegir el fármaco de inicio según sus beneficios específicos (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Preferir fármacos con efecto de 24 horas y una dosis al día, para favorecer la adherencia (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Iniciar tratamiento farmacológico inmediatamente al confirmar el diagnóstico. Umbral: PAS ≥ 140 o PAD ≥ 90 mmHg; PAS ≥ 130 mmHg si hay diabetes, albuminuria ≥ 30 mg/g, riesgo cardiovascular alto (puntaje ≥ 10%) o enfermedad cardiovascular establecida.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Estimar el riesgo cardiovascular dentro del primer mes desde el diagnóstico.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Terapia asociada: con HTA y diabetes o ERC, atorvastatina 20 mg/día. Con HTA y enfermedad cardiovascular conocida, ácido acetilsalicílico 100 mg/día y atorvastatina 40 a 80 mg/día.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Agrupar la medicación en una sola toma y evaluar la adherencia en cada visita.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Esquema nacional HEARTS, etapa 1 (día 1): losartán 50 mg/día + amlodipino 5 mg/día, prescrito por el médico.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "Si sigue fuera de meta tras repetir la medición, se intensifica cada 30 días: etapa 2 (día 30) losartán 100 + amlodipino 10 mg/día; etapa 3 (día 60) se agrega hidroclorotiazida 25 mg/día; etapa 4 (día 90) hidroclorotiazida 50 mg/día. Puede intensificar enfermería o química farmacéutica según el esquema que dejó indicado el médico.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "[PENDIENTE LOCAL: número de comprimidos por etapa según las presentaciones del arsenal farmacológico de tu establecimiento]"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta",
+        "gpc-hta-re",
+        "hearts",
+        "via-clinica"
+      ]
+    },
+    "r-inicio-55": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Iniciar tratamiento: 55 años o más",
+      "pasos": [
+        {
+          "texto": "Plazo GES: iniciar tratamiento dentro de 24 horas desde la confirmación diagnóstica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Iniciar fármacos desde el diagnóstico, junto con cambios de estilo de vida, incluso con riesgo cardiovascular bajo (T4: condicional, certeza muy baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Preferir inicio con terapia combinada por sobre monoterapia (T5: condicional, certeza baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Iniciar con bloqueadores de canales de calcio o diuréticos tiazídicos por sobre IECA o ARA II (T7: condicional, certeza baja). Si hay mala adherencia o tolerancia, considerar IECA o ARA II.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE: la T6 cubre a menores de 55 y la T7 a mayores de 55; la guía no dice explícitamente qué aplica a los 55 años cumplidos]"
+        },
+        {
+          "texto": "Clasificar a todo paciente con HTA confirmada según riesgo cardiovascular, para graduar la intensidad del tratamiento (recomendación clave 2010 declarada vigente en 2018; sin grado GRADE).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Iniciar siempre con cambios de estilo de vida: dejar el tabaco, bajar de peso, reducir alcohol excesivo y sal, más frutas y verduras, actividad física (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Con daño orgánico, condición clínica asociada o comorbilidad, elegir el fármaco de inicio según sus beneficios específicos (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Preferir fármacos con efecto de 24 horas y una dosis al día, para favorecer la adherencia (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Iniciar tratamiento farmacológico inmediatamente al confirmar el diagnóstico. Umbral: PAS ≥ 140 o PAD ≥ 90 mmHg; PAS ≥ 130 mmHg si hay diabetes, albuminuria ≥ 30 mg/g, riesgo cardiovascular alto (puntaje ≥ 10%) o enfermedad cardiovascular establecida.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Estimar el riesgo cardiovascular dentro del primer mes desde el diagnóstico.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Terapia asociada: con HTA y diabetes o ERC, atorvastatina 20 mg/día. Con HTA y enfermedad cardiovascular conocida, ácido acetilsalicílico 100 mg/día y atorvastatina 40 a 80 mg/día.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Agrupar la medicación en una sola toma y evaluar la adherencia en cada visita.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Esquema nacional HEARTS, etapa 1 (día 1): losartán 50 mg/día + amlodipino 5 mg/día, prescrito por el médico.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "Si sigue fuera de meta tras repetir la medición, se intensifica cada 30 días: etapa 2 (día 30) losartán 100 + amlodipino 10 mg/día; etapa 3 (día 60) se agrega hidroclorotiazida 25 mg/día; etapa 4 (día 90) hidroclorotiazida 50 mg/día. Puede intensificar enfermería o química farmacéutica según el esquema que dejó indicado el médico.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "[PENDIENTE LOCAL: número de comprimidos por etapa según las presentaciones del arsenal farmacológico de tu establecimiento]"
+        },
+        {
+          "texto": "[PENDIENTE: interpretación. La GPC 2018 (T7) sugiere iniciar con BCC o tiazida por sobre IECA o ARA II desde los 55 años, y el esquema HEARTS 2025 inicia con ARA II + BCC a toda edad. No se contradicen de frente (HEARTS es terapia combinada, coherente con T5), pero la revisora clínica debe validar esta lectura]"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta",
+        "gpc-hta-re",
+        "hearts",
+        "via-clinica"
+      ]
+    },
+    "r-control": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Control de la HTA: 70 años o menos",
+      "pasos": [
+        {
+          "texto": "Meta de compensación: PA < 140/90 mmHg en riesgo cardiovascular bajo, moderado y alto. Con enfermedad renal crónica y RAC > 30 mg/g, PA < 130/80 mmHg.",
+          "fuente": "ot-pscv"
+        },
+        {
+          "texto": "Metas de la Vía Clínica: solo HTA, PA < 140/90 mmHg. HTA con diabetes o con ERC, PA < 130/80. HTA con enfermedad cardiovascular conocida, PA < 130/80.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "[PENDIENTE: conflicto entre fuentes sobre la meta en diabetes y ERC. La OT PSCV 2017 fija PA < 140/90 en todo nivel de riesgo y < 130/80 solo con ERC y RAC > 30 mg/g; la Vía Clínica 2022, posterior, fija < 130/80 en toda HTA con diabetes o ERC. Resolver con la revisora clínica]"
+        },
+        {
+          "texto": "En fase de compensación, controlar cada 2 semanas (máximo 4) hasta lograr la meta.",
+          "fuente": "ot-pscv"
+        },
+        {
+          "texto": "Seguimiento con toma de presión en domicilio por sobre la toma en consulta (T8: fuerte, certeza moderada). Capacitar a la persona o a su familia en la técnica.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "MAPA para el seguimiento por sobre la toma en consulta (T9: condicional, certeza muy baja). Se benefician más la HTA enmascarada, la de delantal blanco y las personas de alto riesgo cardiovascular.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Monitorear la adherencia al tratamiento en todo paciente hipertenso (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Quien mide y controla la PA requiere certificación en la técnica correcta (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Garantía GES: atención por especialista dentro de 45 días, según indicación médica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Derivación en HEARTS: si al día 120 no alcanza la meta pese a adherencia comprobada (test de Morisky de 8 ítems, MMAS-8), se deriva al médico, quien deriva al nivel secundario. Mantiene la etapa 4 hasta la contrarreferencia.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: otros criterios de derivación (por ejemplo, sospecha de HTA secundaria); buscar en la Vía Clínica HTA 2022 y en el protocolo de referencia de tu servicio de salud]"
+        },
+        {
+          "texto": "[PENDIENTE: confirmar que la OT PSCV 2017 sigue vigente y no fue reemplazada; buscar en DIPRECE, Programa de Salud Cardiovascular]"
+        },
+        {
+          "texto": "Seguimiento mínimo de personas compensadas: cada 6 meses con riesgo cardiovascular bajo o moderado y cada 3 meses con riesgo alto. Se recomienda entregar medicación para 3 meses.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Vacunas: influenza y COVID para toda persona con HTA; neumococo para toda persona de 65 años o más.",
+          "fuente": "via-clinica"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta",
+        "gpc-hta-re",
+        "ot-pscv",
+        "hearts",
+        "via-clinica"
+      ]
+    },
+    "r-control-70": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Control de la HTA: más de 70 años",
+      "pasos": [
+        {
+          "texto": "Desde los 80 años el protocolo HEARTS no aplica: el esquema de intensificación y su criterio de derivación del día 120 no se usan en este grupo.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Meta de presión sistólica menor de 140 mmHg, por sobre menor de 150 (T3: condicional). Idealmente la PAS no debe bajar de 120 mmHg; en frágiles y mayores de 80 años evaluar efectos adversos y tolerancia; en alto riesgo cardiovascular buscar la menor meta tolerada, nunca menor a 120 mmHg (comentarios del panel).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "[PENDIENTE: certeza de la evidencia de T3 en conflicto entre fuentes del mismo emisor: el PDF del Resumen Ejecutivo 2018 dice BAJA y la página web de DIPRECE dice MUY BAJA. La web además repite por error los comentarios de Dg3. Se muestra el PDF; confirmar con DIPRECE]"
+        },
+        {
+          "texto": "[PENDIENTE: conflicto entre fuentes. La OT PSCV 2017 fija para 80 años o más una meta de PA < 150/90 pero > 120/60 mmHg; la GPC 2018 (T3, posterior) sugiere PAS < 140 en mayores de 70. Se muestran ambas; resolver con la revisora clínica]",
+          "fuente": "ot-pscv"
+        },
+        {
+          "texto": "Meta de presión diastólica menor de 85 mmHg, por sobre 85 a 89 (T2: condicional, certeza baja). Individualizar: con evento cardiovascular previo se favorece terapia más intensiva; con bajo riesgo y baja tolerancia, menos intensiva.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Límite inferior de diastólica en 70 mmHg, por sobre 60 (T1: condicional, certeza muy baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Seguimiento con toma de presión en domicilio por sobre la toma en consulta (T8: fuerte, certeza moderada).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "MAPA para el seguimiento por sobre la toma en consulta (T9: condicional, certeza muy baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Garantía GES: atención por especialista dentro de 45 días, según indicación médica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Monitorear la adherencia al tratamiento en todo paciente hipertenso (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Quien mide y controla la PA requiere certificación en la técnica correcta (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "Derivación en HEARTS: si al día 120 no alcanza la meta pese a adherencia comprobada (test de Morisky de 8 ítems, MMAS-8), se deriva al médico, quien deriva al nivel secundario. Mantiene la etapa 4 hasta la contrarreferencia.",
+          "fuente": "hearts"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: otros criterios de derivación (por ejemplo, sospecha de HTA secundaria); buscar en la Vía Clínica HTA 2022 y en el protocolo de referencia de tu servicio de salud]"
+        },
+        {
+          "texto": "Seguimiento mínimo de personas compensadas: cada 6 meses con riesgo cardiovascular bajo o moderado y cada 3 meses con riesgo alto. Se recomienda entregar medicación para 3 meses.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Vacunas: influenza y COVID para toda persona con HTA; neumococo para toda persona de 65 años o más.",
+          "fuente": "via-clinica"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta",
+        "gpc-hta-re",
+        "ot-pscv",
+        "hearts",
+        "via-clinica"
+      ]
+    },
+    "hearts-excl": {
+      "tipo": "pregunta",
+      "texto": "¿Tiene alguna de estas condiciones: mujer en edad fértil, 80 años o más, infarto o insuficiencia cardíaca (indicación perentoria), ERC etapa 4 o 5, insuficiencia hepática grave, o alergia a losartán, amlodipino o hidroclorotiazida?",
+      "ayuda": "Son las condiciones en que el protocolo HEARTS no aplica.",
+      "fuente": "via-clinica",
+      "opciones": [
+        {
+          "etiqueta": "Sí, alguna",
+          "siguiente": "r-no-hearts"
+        },
+        {
+          "etiqueta": "No, ninguna",
+          "siguiente": "edad-55"
+        }
+      ]
+    },
+    "r-no-hearts": {
+      "tipo": "resultado",
+      "nivel": "derivar",
+      "titulo": "El protocolo HEARTS no aplica: tratamiento individualizado",
+      "texto": "En estas condiciones el esquema estandarizado no aplica. El médico define el tratamiento.",
+      "pasos": [
+        {
+          "texto": "Plazo GES: iniciar tratamiento dentro de 24 horas desde la confirmación diagnóstica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Con daño orgánico, condición clínica asociada o comorbilidad, elegir el fármaco de inicio según sus beneficios específicos (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "La GPC advierte que IECA y ARA II son teratogénicos en el embarazo (comentario a T6).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: fármaco y dosis para cada una de estas condiciones; no están en las fuentes revisadas. Evaluación médica; considerar interconsulta según el protocolo de referencia de tu servicio de salud]"
+        }
+      ],
+      "fuentes": [
+        "via-clinica",
+        "ds29",
+        "gpc-hta",
+        "gpc-hta-re"
+      ]
+    }
+  }
+}
