@@ -124,3 +124,20 @@ falten las dosis. Eso es correcto y no es un defecto del avance.
   Para Tongoy y Guanaqueros eso cambia la logística de la derivación
 - **La gravedad no deriva, en depresión.** La depresión grave se trata en APS.
   Solo derivan los tres criterios del numeral 34.1 de la NTMA
+
+---
+
+## MedicAPS: sitio público (desde 2026-12-16)
+
+El repositorio pasó a llamarse **MedicAPS** y suma un sitio estático en
+`sitio/` (Astro + Starlight), publicado en GitHub Pages desde `main`.
+Planificación en tres documentos: Fase 1 (propósito), Fase 2 (producto),
+Fase 3 (diseño técnico y editorial). Decisiones aprobadas por el usuario:
+Astro + Starlight, contenido CC BY-SA 4.0, código MIT, revisora clínica
+Dra. Valeria Alarcón Kunakov.
+
+`fuentes/catalogo_diprece.csv` lista los documentos enlazados desde las
+páginas de DIPRECE indicadas en `fuentes/paginas_diprece.txt` (más un
+segundo nivel). Se regenera con `scripts/catalogo_diprece.py`. No descarga
+documentos ni recorre el sitio completo: el robots.txt de DIPRECE declara
+`ai-train=no` y bloquea rastreadores de IA.
