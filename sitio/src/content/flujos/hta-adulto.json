@@ -61,6 +61,16 @@
       "anio": 2025,
       "url": "https://www.minsal.cl/",
       "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "via-clinica",
+      "titulo": "Vía Clínica de Hipertensión Arterial para personal de salud, Iniciativa HEARTS Chile (difundida por Ord. B23 N° 5649, 7 de diciembre de 2022, según el usuario; el afiche no trae fecha) [PDF oficial entregado por el usuario; enlace directo pendiente]",
+      "sigla": "Vía Clínica HTA 2022",
+      "emisor": "MINSAL, Iniciativa HEARTS",
+      "tipo_norma": "protocolo",
+      "anio": 2022,
+      "url": "https://www.minsal.cl/",
+      "fecha_consulta": "2026-12-16"
     }
   ],
   "nodos": {
@@ -117,7 +127,7 @@
         },
         {
           "etiqueta": "HTA confirmada, iniciar tratamiento",
-          "siguiente": "edad-55"
+          "siguiente": "hearts-excl"
         },
         {
           "etiqueta": "En tratamiento, control",
@@ -284,15 +294,28 @@
           "fuente": "gpc-hta-re"
         },
         {
+          "texto": "Iniciar tratamiento farmacológico inmediatamente al confirmar el diagnóstico. Umbral: PAS ≥ 140 o PAD ≥ 90 mmHg; PAS ≥ 130 mmHg si hay diabetes, albuminuria ≥ 30 mg/g, riesgo cardiovascular alto (puntaje ≥ 10%) o enfermedad cardiovascular establecida.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Estimar el riesgo cardiovascular dentro del primer mes desde el diagnóstico.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Terapia asociada: con HTA y diabetes o ERC, atorvastatina 20 mg/día. Con HTA y enfermedad cardiovascular conocida, ácido acetilsalicílico 100 mg/día y atorvastatina 40 a 80 mg/día.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Agrupar la medicación en una sola toma y evaluar la adherencia en cada visita.",
+          "fuente": "via-clinica"
+        },
+        {
           "texto": "Esquema nacional HEARTS, etapa 1 (día 1): losartán 50 mg/día + amlodipino 5 mg/día, prescrito por el médico.",
           "fuente": "hearts"
         },
         {
           "texto": "Si sigue fuera de meta tras repetir la medición, se intensifica cada 30 días: etapa 2 (día 30) losartán 100 + amlodipino 10 mg/día; etapa 3 (día 60) se agrega hidroclorotiazida 25 mg/día; etapa 4 (día 90) hidroclorotiazida 50 mg/día. Puede intensificar enfermería o química farmacéutica según el esquema que dejó indicado el médico.",
           "fuente": "hearts"
-        },
-        {
-          "texto": "[PENDIENTE CRÍTICO: criterios de inclusión, exclusión y contraindicaciones para entrar al esquema HEARTS; están en la Vía Clínica de Hipertensión Arterial, Ord. B23 N° 5649 del 7 de diciembre de 2022]"
         },
         {
           "texto": "[PENDIENTE LOCAL: número de comprimidos por etapa según las presentaciones del arsenal farmacológico de tu establecimiento]"
@@ -302,7 +325,8 @@
         "ds29",
         "gpc-hta",
         "gpc-hta-re",
-        "hearts"
+        "hearts",
+        "via-clinica"
       ]
     },
     "r-inicio-55": {
@@ -346,15 +370,28 @@
           "fuente": "gpc-hta-re"
         },
         {
+          "texto": "Iniciar tratamiento farmacológico inmediatamente al confirmar el diagnóstico. Umbral: PAS ≥ 140 o PAD ≥ 90 mmHg; PAS ≥ 130 mmHg si hay diabetes, albuminuria ≥ 30 mg/g, riesgo cardiovascular alto (puntaje ≥ 10%) o enfermedad cardiovascular establecida.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Estimar el riesgo cardiovascular dentro del primer mes desde el diagnóstico.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Terapia asociada: con HTA y diabetes o ERC, atorvastatina 20 mg/día. Con HTA y enfermedad cardiovascular conocida, ácido acetilsalicílico 100 mg/día y atorvastatina 40 a 80 mg/día.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Agrupar la medicación en una sola toma y evaluar la adherencia en cada visita.",
+          "fuente": "via-clinica"
+        },
+        {
           "texto": "Esquema nacional HEARTS, etapa 1 (día 1): losartán 50 mg/día + amlodipino 5 mg/día, prescrito por el médico.",
           "fuente": "hearts"
         },
         {
           "texto": "Si sigue fuera de meta tras repetir la medición, se intensifica cada 30 días: etapa 2 (día 30) losartán 100 + amlodipino 10 mg/día; etapa 3 (día 60) se agrega hidroclorotiazida 25 mg/día; etapa 4 (día 90) hidroclorotiazida 50 mg/día. Puede intensificar enfermería o química farmacéutica según el esquema que dejó indicado el médico.",
           "fuente": "hearts"
-        },
-        {
-          "texto": "[PENDIENTE CRÍTICO: criterios de inclusión, exclusión y contraindicaciones para entrar al esquema HEARTS; están en la Vía Clínica de Hipertensión Arterial, Ord. B23 N° 5649 del 7 de diciembre de 2022]"
         },
         {
           "texto": "[PENDIENTE LOCAL: número de comprimidos por etapa según las presentaciones del arsenal farmacológico de tu establecimiento]"
@@ -367,7 +404,8 @@
         "ds29",
         "gpc-hta",
         "gpc-hta-re",
-        "hearts"
+        "hearts",
+        "via-clinica"
       ]
     },
     "r-control": {
@@ -378,6 +416,13 @@
         {
           "texto": "Meta de compensación: PA < 140/90 mmHg en riesgo cardiovascular bajo, moderado y alto. Con enfermedad renal crónica y RAC > 30 mg/g, PA < 130/80 mmHg.",
           "fuente": "ot-pscv"
+        },
+        {
+          "texto": "Metas de la Vía Clínica: solo HTA, PA < 140/90 mmHg. HTA con diabetes o con ERC, PA < 130/80. HTA con enfermedad cardiovascular conocida, PA < 130/80.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "[PENDIENTE: conflicto entre fuentes sobre la meta en diabetes y ERC. La OT PSCV 2017 fija PA < 140/90 en todo nivel de riesgo y < 130/80 solo con ERC y RAC > 30 mg/g; la Vía Clínica 2022, posterior, fija < 130/80 en toda HTA con diabetes o ERC. Resolver con la revisora clínica]"
         },
         {
           "texto": "En fase de compensación, controlar cada 2 semanas (máximo 4) hasta lograr la meta.",
@@ -412,6 +457,14 @@
         },
         {
           "texto": "[PENDIENTE: confirmar que la OT PSCV 2017 sigue vigente y no fue reemplazada; buscar en DIPRECE, Programa de Salud Cardiovascular]"
+        },
+        {
+          "texto": "Seguimiento mínimo de personas compensadas: cada 6 meses con riesgo cardiovascular bajo o moderado y cada 3 meses con riesgo alto. Se recomienda entregar medicación para 3 meses.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Vacunas: influenza y COVID para toda persona con HTA; neumococo para toda persona de 65 años o más.",
+          "fuente": "via-clinica"
         }
       ],
       "fuentes": [
@@ -419,7 +472,8 @@
         "gpc-hta",
         "gpc-hta-re",
         "ot-pscv",
-        "hearts"
+        "hearts",
+        "via-clinica"
       ]
     },
     "r-control-70": {
@@ -427,6 +481,10 @@
       "nivel": "aps",
       "titulo": "Control de la HTA: más de 70 años",
       "pasos": [
+        {
+          "texto": "Desde los 80 años el protocolo HEARTS no aplica: el esquema de intensificación y su criterio de derivación del día 120 no se usan en este grupo.",
+          "fuente": "via-clinica"
+        },
         {
           "texto": "Meta de presión sistólica menor de 140 mmHg, por sobre menor de 150 (T3: condicional). Idealmente la PAS no debe bajar de 120 mmHg; en frágiles y mayores de 80 años evaluar efectos adversos y tolerancia; en alto riesgo cardiovascular buscar la menor meta tolerada, nunca menor a 120 mmHg (comentarios del panel).",
           "fuente": "gpc-hta-re"
@@ -472,6 +530,14 @@
         },
         {
           "texto": "[PENDIENTE CRÍTICO: otros criterios de derivación (por ejemplo, sospecha de HTA secundaria); buscar en la Vía Clínica HTA 2022 y en el protocolo de referencia de tu servicio de salud]"
+        },
+        {
+          "texto": "Seguimiento mínimo de personas compensadas: cada 6 meses con riesgo cardiovascular bajo o moderado y cada 3 meses con riesgo alto. Se recomienda entregar medicación para 3 meses.",
+          "fuente": "via-clinica"
+        },
+        {
+          "texto": "Vacunas: influenza y COVID para toda persona con HTA; neumococo para toda persona de 65 años o más.",
+          "fuente": "via-clinica"
         }
       ],
       "fuentes": [
@@ -479,7 +545,53 @@
         "gpc-hta",
         "gpc-hta-re",
         "ot-pscv",
-        "hearts"
+        "hearts",
+        "via-clinica"
+      ]
+    },
+    "hearts-excl": {
+      "tipo": "pregunta",
+      "texto": "¿Tiene alguna de estas condiciones: mujer en edad fértil, 80 años o más, infarto o insuficiencia cardíaca (indicación perentoria), ERC etapa 4 o 5, insuficiencia hepática grave, o alergia a losartán, amlodipino o hidroclorotiazida?",
+      "ayuda": "Son las condiciones en que el protocolo HEARTS no aplica.",
+      "fuente": "via-clinica",
+      "opciones": [
+        {
+          "etiqueta": "Sí, alguna",
+          "siguiente": "r-no-hearts"
+        },
+        {
+          "etiqueta": "No, ninguna",
+          "siguiente": "edad-55"
+        }
+      ]
+    },
+    "r-no-hearts": {
+      "tipo": "resultado",
+      "nivel": "derivar",
+      "titulo": "El protocolo HEARTS no aplica: tratamiento individualizado",
+      "texto": "En estas condiciones el esquema estandarizado no aplica. El médico define el tratamiento.",
+      "pasos": [
+        {
+          "texto": "Plazo GES: iniciar tratamiento dentro de 24 horas desde la confirmación diagnóstica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Con daño orgánico, condición clínica asociada o comorbilidad, elegir el fármaco de inicio según sus beneficios específicos (recomendación clave 2010 vigente).",
+          "fuente": "gpc-hta-re"
+        },
+        {
+          "texto": "La GPC advierte que IECA y ARA II son teratogénicos en el embarazo (comentario a T6).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: fármaco y dosis para cada una de estas condiciones; no están en las fuentes revisadas. Evaluación médica; considerar interconsulta según el protocolo de referencia de tu servicio de salud]"
+        }
+      ],
+      "fuentes": [
+        "via-clinica",
+        "ds29",
+        "gpc-hta",
+        "gpc-hta-re"
       ]
     }
   }
