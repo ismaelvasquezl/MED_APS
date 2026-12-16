@@ -26,6 +26,7 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Inicio', link: '/' },
 				{ label: 'Escenarios', items: [
+						{ label: 'HTA en 15 años y más', link: '/escenarios/hta-adulto/' },
 						{ label: 'Cómo funciona (demo)', link: '/escenarios/demostracion/' },
 						{ label: 'Próximamente', link: '/escenarios/' },
 					] },

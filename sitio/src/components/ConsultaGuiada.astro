@@ -76,7 +76,7 @@ const fmt = (d: Date) => d.toLocaleDateString('es-CL', { timeZone: 'UTC', day: '
 							{n.pasos.map((p) => (
 								<li>
 									{trozos(p.texto).map((t) => t.clase ? <span class="mapss-pend" data-clase={t.clase}><b>{t.tipo}:</b> {t.txt}</span> : t.txt)}
-									{p.fuente && <small> ({fuentes.get(p.fuente)!.titulo})</small>}
+									{p.fuente && <small class="mapss-sigla"> [{fuentes.get(p.fuente)!.sigla ?? fuentes.get(p.fuente)!.titulo}]</small>}
 								</li>
 							))}
 						</ol>
@@ -87,7 +87,7 @@ const fmt = (d: Date) => d.toLocaleDateString('es-CL', { timeZone: 'UTC', day: '
 							<ul>
 								{n.fuentes.map((id) => {
 									const s = fuentes.get(id)!;
-									return <li><a href={s.url}>{s.titulo}</a>{s.emisor && `, ${s.emisor}`}{s.anio && `, ${s.anio}`}. Consultado el {fmt(s.fecha_consulta)}.</li>;
+									return <li>{s.sigla && <b>[{s.sigla}] </b>}<a href={s.url}>{s.titulo}</a>{s.emisor && `, ${s.emisor}`}{s.anio && `, ${s.anio}`}. Consultado el {fmt(s.fecha_consulta)}.</li>;
 								})}
 							</ul>
 						</div>

@@ -1,0 +1,335 @@
+{
+  "titulo": "Hipertensión arterial en personas de 15 años y más (GES 21)",
+  "demostracion": false,
+  "estado_verificacion": "borrador",
+  "inicio": "riesgo-vital",
+  "fuentes": [
+    {
+      "id": "ds29",
+      "titulo": "Decreto Supremo N° 29 de 2025, aprueba Garantías Explícitas en Salud. Problema 21 (Diario Oficial N° 44.350, 16 de enero de 2026, pág. 37)",
+      "sigla": "DS 29/2025",
+      "emisor": "Ministerio de Salud",
+      "tipo_norma": "decreto",
+      "anio": 2025,
+      "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/01/16/44350/01/2748196.pdf",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "gpc-hta",
+      "titulo": "Guía de Práctica Clínica GES N° 21: Hipertensión arterial primaria o esencial en personas de 15 años y más. Recomendaciones GRADE (Guía 2018)",
+      "sigla": "GPC HTA 2018",
+      "emisor": "MINSAL, DIPRECE",
+      "tipo_norma": "guia_practica_clinica",
+      "anio": 2018,
+      "url": "https://diprece.minsal.cl/garantias-explicitas-en-salud-auge-o-ges/guias-de-practica-clinica/hipertension-arterial-primaria-o-esencial-en-personas-de-15-anos-y-mas/recomendaciones/",
+      "fecha_consulta": "2026-12-16"
+    },
+    {
+      "id": "advertencia",
+      "titulo": "Advertencia de uso de MedicAPS (regla del proyecto, no norma clínica)",
+      "sigla": "MedicAPS",
+      "emisor": "MedicAPS",
+      "url": "https://ismaelvasquezl.github.io/MedicAPS/referencia/gobernanza/",
+      "fecha_consulta": "2026-12-16"
+    }
+  ],
+  "nodos": {
+    "riesgo-vital": {
+      "tipo": "pregunta",
+      "texto": "¿El paciente presenta algún signo de riesgo vital?",
+      "fuente": "advertencia",
+      "opciones": [
+        {
+          "etiqueta": "Sí",
+          "siguiente": "r-urgencia"
+        },
+        {
+          "etiqueta": "No",
+          "siguiente": "embarazo"
+        }
+      ]
+    },
+    "embarazo": {
+      "tipo": "pregunta",
+      "texto": "¿La persona está embarazada?",
+      "opciones": [
+        {
+          "etiqueta": "Sí",
+          "siguiente": "r-embarazo"
+        },
+        {
+          "etiqueta": "No",
+          "siguiente": "edad-15"
+        }
+      ]
+    },
+    "edad-15": {
+      "tipo": "pregunta",
+      "texto": "¿Tiene 15 años o más?",
+      "opciones": [
+        {
+          "etiqueta": "Sí",
+          "siguiente": "diagnostico"
+        },
+        {
+          "etiqueta": "No",
+          "siguiente": "r-menor-15"
+        }
+      ]
+    },
+    "diagnostico": {
+      "tipo": "pregunta",
+      "texto": "¿En qué punto está el paciente?",
+      "opciones": [
+        {
+          "etiqueta": "Sospecha de HTA, sin confirmar",
+          "siguiente": "r-sospecha"
+        },
+        {
+          "etiqueta": "HTA confirmada, iniciar tratamiento",
+          "siguiente": "edad-55"
+        },
+        {
+          "etiqueta": "En tratamiento, control",
+          "siguiente": "edad-70"
+        }
+      ]
+    },
+    "edad-55": {
+      "tipo": "pregunta",
+      "texto": "¿Qué edad tiene?",
+      "opciones": [
+        {
+          "etiqueta": "15 a 54 años",
+          "siguiente": "r-inicio-joven"
+        },
+        {
+          "etiqueta": "55 años o más",
+          "siguiente": "r-inicio-55"
+        }
+      ]
+    },
+    "edad-70": {
+      "tipo": "pregunta",
+      "texto": "¿Tiene más de 70 años?",
+      "opciones": [
+        {
+          "etiqueta": "Sí",
+          "siguiente": "r-control-70"
+        },
+        {
+          "etiqueta": "No",
+          "siguiente": "r-control"
+        }
+      ]
+    },
+    "r-urgencia": {
+      "tipo": "resultado",
+      "nivel": "urgencia",
+      "titulo": "Derivar a urgencia",
+      "texto": "Ante riesgo vital, MedicAPS no sigue con el flujo de HTA crónica.",
+      "pasos": [
+        {
+          "texto": "[PENDIENTE CRÍTICO: criterios oficiales de urgencia y emergencia hipertensiva; no están en las recomendaciones GRADE 2018. Buscar en 'Recomendaciones vigentes de la guía anterior' de la GPC HTA en DIPRECE]"
+        },
+        {
+          "texto": "[PENDIENTE LOCAL: protocolo de derivación a urgencia de tu servicio de salud]"
+        }
+      ],
+      "fuentes": [
+        "advertencia",
+        "gpc-hta"
+      ]
+    },
+    "r-embarazo": {
+      "tipo": "resultado",
+      "nivel": "derivar",
+      "titulo": "Fuera de este flujo: evaluación presencial",
+      "texto": "Este flujo cubre la HTA primaria o esencial (GES 21) y no la HTA del embarazo. Ante embarazo, MedicAPS recomienda evaluación presencial o derivación.",
+      "pasos": [
+        {
+          "texto": "La guía advierte que los IECA y ARA II tienen efectos teratogénicos en embarazadas (comentario del panel a la recomendación T6).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE: guía o norma vigente de hipertensión en el embarazo; buscar en DIPRECE, Salud de la Mujer]"
+        }
+      ],
+      "fuentes": [
+        "advertencia",
+        "gpc-hta"
+      ]
+    },
+    "r-menor-15": {
+      "tipo": "resultado",
+      "nivel": "derivar",
+      "titulo": "Fuera de este flujo: paciente pediátrico",
+      "texto": "La garantía GES 21 y su guía cubren a personas de 15 años y más. En pediatría, MedicAPS recomienda evaluación presencial o derivación.",
+      "fuentes": [
+        "ds29",
+        "advertencia"
+      ]
+    },
+    "r-sospecha": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Confirmar el diagnóstico (GES 21)",
+      "texto": "El decreto GES considera hipertensión la presión arterial persistentemente igual o superior a 140/90 mmHg. Todo beneficiario de 15 años y más con sospecha tiene acceso garantizado a confirmación diagnóstica.",
+      "pasos": [
+        {
+          "texto": "Plazo GES: confirmar dentro de 45 días desde la sospecha.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Método preferido: MAPA de 24 horas por sobre perfil de presión arterial. Si no hay MAPA, confirmar con perfil de presión arterial (Dg1: condicional, certeza moderada).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Preferir perfil de presión arterial por sobre automonitoreo (Dg2: condicional, certeza baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "El perfil se hace con 3 mediciones en 3 días diferentes, por sobre 2 días (Dg3: condicional, certeza muy baja). Equipos de brazo, validados y calibrados; personal capacitado.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE: formulario vigente de notificación GES al paciente; buscar en Superintendencia de Salud]"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta"
+      ]
+    },
+    "r-inicio-joven": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Iniciar tratamiento: 15 a 54 años",
+      "pasos": [
+        {
+          "texto": "Plazo GES: iniciar tratamiento dentro de 24 horas desde la confirmación diagnóstica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Iniciar fármacos desde el diagnóstico, junto con cambios de estilo de vida, incluso con riesgo cardiovascular bajo (T4: condicional, certeza muy baja). Considerar las preferencias de la persona.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Preferir inicio con terapia combinada por sobre monoterapia (T5: condicional, certeza baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Iniciar con IECA o ARA II por sobre betabloqueadores (T6: fuerte, certeza moderada). El panel excluye de esta recomendación a pacientes con enfermedad coronaria.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: fármacos específicos, dosis y combinaciones; las recomendaciones GRADE no las indican. Buscar en el arsenal farmacológico GES y en las recomendaciones vigentes de la guía anterior]"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta"
+      ]
+    },
+    "r-inicio-55": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Iniciar tratamiento: 55 años o más",
+      "pasos": [
+        {
+          "texto": "Plazo GES: iniciar tratamiento dentro de 24 horas desde la confirmación diagnóstica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "Iniciar fármacos desde el diagnóstico, junto con cambios de estilo de vida, incluso con riesgo cardiovascular bajo (T4: condicional, certeza muy baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Preferir inicio con terapia combinada por sobre monoterapia (T5: condicional, certeza baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Iniciar con bloqueadores de canales de calcio o diuréticos tiazídicos por sobre IECA o ARA II (T7: condicional, certeza baja). Si hay mala adherencia o tolerancia, considerar IECA o ARA II.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE: la T6 cubre a menores de 55 y la T7 a mayores de 55; la guía no dice explícitamente qué aplica a los 55 años cumplidos]"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: fármacos específicos, dosis y combinaciones; buscar en el arsenal farmacológico GES y en las recomendaciones vigentes de la guía anterior]"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta"
+      ]
+    },
+    "r-control": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Control de la HTA: 70 años o menos",
+      "pasos": [
+        {
+          "texto": "Seguimiento con toma de presión en domicilio por sobre la toma en consulta (T8: fuerte, certeza moderada). Capacitar a la persona o a su familia en la técnica.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "MAPA para el seguimiento por sobre la toma en consulta (T9: condicional, certeza muy baja). Se benefician más la HTA enmascarada, la de delantal blanco y las personas de alto riesgo cardiovascular.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: metas de presión arterial para 70 años o menos; las recomendaciones GRADE 2018 solo fijan metas para mayores de 70. Buscar en las recomendaciones vigentes de la guía anterior]"
+        },
+        {
+          "texto": "Garantía GES: atención por especialista dentro de 45 días, según indicación médica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: criterios de derivación a especialista; buscar en la guía y en el protocolo de referencia de tu servicio de salud]"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta"
+      ]
+    },
+    "r-control-70": {
+      "tipo": "resultado",
+      "nivel": "aps",
+      "titulo": "Control de la HTA: más de 70 años",
+      "pasos": [
+        {
+          "texto": "Meta de presión sistólica menor de 140 mmHg, por sobre menor de 150 (T3: condicional, certeza muy baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Meta de presión diastólica menor de 85 mmHg, por sobre 85 a 89 (T2: condicional, certeza baja). Individualizar: con evento cardiovascular previo se favorece terapia más intensiva; con bajo riesgo y baja tolerancia, menos intensiva.",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Límite inferior de diastólica en 70 mmHg, por sobre 60 (T1: condicional, certeza muy baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Seguimiento con toma de presión en domicilio por sobre la toma en consulta (T8: fuerte, certeza moderada).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "MAPA para el seguimiento por sobre la toma en consulta (T9: condicional, certeza muy baja).",
+          "fuente": "gpc-hta"
+        },
+        {
+          "texto": "Garantía GES: atención por especialista dentro de 45 días, según indicación médica.",
+          "fuente": "ds29"
+        },
+        {
+          "texto": "[PENDIENTE CRÍTICO: criterios de derivación a especialista; buscar en la guía y en el protocolo de referencia de tu servicio de salud]"
+        }
+      ],
+      "fuentes": [
+        "ds29",
+        "gpc-hta"
+      ]
+    }
+  }
+}

@@ -85,3 +85,4 @@
 .mapss-pend[data-clase='local'] { color: var(--mapss-neutro); background: var(--mapss-neutro-bg); }
 .mapss-fuentes { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--sl-color-gray-5); font-size: var(--sl-text-sm); }
 .mapss-fuentes > p { font-weight: 700; margin: 0; }
+.mapss-sigla { color: var(--sl-color-gray-3); white-space: nowrap; }

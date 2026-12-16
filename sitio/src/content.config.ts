@@ -11,6 +11,7 @@ import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 const fuente = z.object({
 	id: z.string(),
 	titulo: z.string(),
+	sigla: z.string().optional(),
 	emisor: z.string().optional(),
 	tipo_norma: z.string().optional(),
 	anio: z.number().int().optional(),
